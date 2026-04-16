@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Syne:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --color-bg: #0A0A0A;
+  --color-surface: #111111;
+  --color-surface-2: #1A1A1A;
+  --color-border: #2A2A2A;
+  --color-accent: #E8C547;
+  --color-accent-2: #FF6B35;
+  --color-text: #F5F5F5;
+  --color-text-muted: #888888;
+  --radius: 0.75rem;
+  --radius-sm: 0.375rem;
+  --radius-lg: 1.25rem;
+  --section-padding: 5rem;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: 'Inter', sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-accent);
+  border-radius: 2px;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: #000;
+}
+
+@layer components {
+  .btn-primary {
+  @apply inline-flex items-center justify-center gap-2 px-6 py-3 
+  bg-accent text-black font-semibold rounded-full text-sm 
+  transition-all duration-300 
+  hover:brightness-90 hover:scale-105 active:scale-95;
+}
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 border border-border text-text font-medium rounded-full text-sm transition-all duration-300 hover:border-accent hover:text-accent;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 text-muted font-medium text-sm transition-all duration-200 hover:text-text;
+  }
+  .card {
+    @apply bg-surface border border-border rounded-[var(--radius-lg)] overflow-hidden;
+  }
+  .input {
+    @apply w-full bg-surface-2 border border-border rounded-[var(--radius)] px-4 py-3 text-text placeholder:text-muted focus:outline-none focus:border-accent transition-colors text-sm;
+  }
+  .tag {
+    @apply inline-flex items-center px-3 py-1 bg-surface-2 border border-border rounded-full text-xs text-muted font-medium;
+  }
+  .section-title {
+    @apply font-display text-4xl md:text-5xl font-bold tracking-tight;
+  }
+  .gradient-text {
+    @apply bg-gradient-to-r from-accent to-accent-2 bg-clip-text text-transparent;
+  }
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, var(--color-surface) 25%, var(--color-surface-2) 50%, var(--color-surface) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
